@@ -8,12 +8,16 @@
 body {
     background-color: #f8f9fa;
     color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
 .container {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+    width: 100%;
 }
 
 /* Шапка сайта */
@@ -30,6 +34,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
 }
 
 .logo {
@@ -45,16 +50,19 @@ header {
 .logo h1 {
     color: white;
     font-size: 24px;
+    white-space: nowrap;
 }
 
 .search-cart {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 15px;
 }
 
 .search-form {
     position: relative;
-    margin-right: 310px;
 }
 
 .search-form input {
@@ -62,9 +70,10 @@ header {
     border: none;
     border-radius: 20px;
     width: 250px;
+    max-width: 100%;
 }
 
-#cart-count{
+#cart-count {
     margin-left: 5px;
 }
 
@@ -78,6 +87,7 @@ header {
     font-weight: bold;
     display: flex;
     align-items: center;
+    white-space: nowrap;
 }
 
 .cart-button img {
@@ -88,7 +98,7 @@ header {
 /* Основной контент */
 main {
     padding: 30px 0;
-    min-height: calc(100vh - 160px);
+    flex: 1;
 }
 
 .page {
@@ -97,8 +107,7 @@ main {
 
 .page.active {
     display: block;
-}
-
+}   
 /* Стили для главной страницы */
 .pizzas-grid {
     display: grid;
@@ -120,19 +129,21 @@ main {
 }
 
 .pizza-image {
-    height: 370px;
     width: 370px;
+   height: 370px;
     background-color: #f1f1f1;
     display: flex;
     align-items: center;
     justify-content: center;
     color: #777;
     font-style: italic;
+    position: relative;
+    overflow: hidden;
 }
 
 .pizza-image img {
-    width: 370px;
-    height: 37      0px;
+   width: 370px;
+   height: 370px;
     object-fit: cover;
 }
 
@@ -150,6 +161,10 @@ main {
     color: #666;
     margin-bottom: 15px;
     font-size: 14px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 .pizza-price {
@@ -167,6 +182,11 @@ main {
     border-radius: 5px;
     cursor: pointer;
     width: 100%;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart:hover {
+    background-color: #c0392b;
 }
 
 /* Стили для страницы корзины */
@@ -182,6 +202,7 @@ main {
     margin-bottom: 15px;
     box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
     align-items: center;
+    flex-wrap: wrap;
 }
 
 .cart-item-image {
@@ -195,6 +216,7 @@ main {
     justify-content: center;
     color: #777;
     font-style: italic;
+    flex-shrink: 0;
 }
 
 .cart-item-image img {
@@ -206,6 +228,7 @@ main {
 
 .cart-item-info {
     flex-grow: 1;
+    min-width: 150px;
 }
 
 .cart-item-title {
@@ -220,6 +243,7 @@ main {
 .cart-item-quantity {
     display: flex;
     align-items: center;
+    margin: 10px 0;
 }
 
 .quantity-btn {
@@ -230,6 +254,11 @@ main {
     border-radius: 50%;
     cursor: pointer;
     font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.quantity-btn:hover {
+    background-color: #e0e0e0;
 }
 
 .quantity-input {
@@ -240,7 +269,6 @@ main {
     border: 1px solid #ddd;
     border-radius: 5px;
 }
-
 .remove-item {
     background-color: transparent;
     border: none;
@@ -248,6 +276,11 @@ main {
     cursor: pointer;
     margin-left: 15px;
     font-size: 20px;
+    transition: color 0.3s;
+}
+
+.remove-item:hover {
+    color: #e74c3c;
 }
 
 .delivery-form {
@@ -278,6 +311,7 @@ main {
     padding: 10px;
     border: 1px solid #ddd;
     border-radius: 5px;
+    font-size: 16px;
 }
 
 .order-summary {
@@ -308,6 +342,11 @@ main {
     width: 100%;
     font-size: 16px;
     margin-top: 20px;
+    transition: background-color 0.3s;
+}
+
+.checkout-btn:hover {
+    background-color: #c0392b;
 }
 
 /* Подвал сайта */
@@ -316,6 +355,7 @@ footer {
     color: white;
     padding: 20px 0;
     text-align: center;
+    margin-top: auto;
 }
 
 .loading {
@@ -351,22 +391,95 @@ footer {
     transform: translateY(0);
 }
 
+/* Мобильное меню */
+.mobile-menu-btn {
+    display: none;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+}
+
 /* Адаптивность */
-@media (max-width: 768px) {
-    .header-content {
-        flex-direction: column;
-    }
-    
-    .logo {
-        margin-bottom: 15px;
-    }
-    
-    .search-form input {
-        width: 200px;
+@media (max-width: 1024px) {
+    .search-form {
+        margin-right: 0;
     }
     
     .pizzas-grid {
         grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .header-content {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+    
+    .logo {
+        margin-bottom: 0;
+    }
+    
+    .search-cart {
+        margin-top: 15px;
+        width: 100%;
+        order: 3;
+        justify-content: center;
+    }
+    
+    .search-form input {
+        width: 100%;
+    }
+    
+    .pizzas-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100%, 1fr));
+        gap: 15px;
+    }
+    
+    .cart-item {flex-direction: row;
+        align-items: center;
+    }
+    
+    .cart-item-image {
+        margin-bottom: 0;
+    }
+    
+    .cart-item-quantity {
+        margin: 0 10px;
+    }
+    
+    .mobile-menu-btn {
+        display: block;
+    }
+}
+
+@media (max-width: 480px) {
+    .header-content {
+        flex-wrap: nowrap;
+    }
+    
+    .logo h1 {
+        font-size: 18px;
+    }
+    
+    .logo img {
+        height: 40px;
+    }
+    
+    .search-cart {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+    
+    .search-form {
+        width: 100%;
+    }
+    
+    .cart-button {
+        justify-content: center;
     }
     
     .cart-item {
@@ -375,10 +488,23 @@ footer {
     }
     
     .cart-item-image {
+        margin-right: 0;
         margin-bottom: 10px;
     }
     
     .cart-item-quantity {
         margin: 10px 0;
+    }
+    
+    .remove-item {
+        margin-left: 0;
+        align-self: flex-end;
+    }
+    
+    
+    
+    .form-group input,
+    .form-group textarea {
+        padding: 8px;
     }
 }
