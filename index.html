@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пиццерия "Вкусная Италия"</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <!-- Замените на свой логотип -->
+                    <img src="./pngegg.png" alt="Логотип пиццерии">
+                    <h1>Вкусная Италия</h1>
+                </div>
+                <div class="search-cart">
+                    <form class="search-form">
+                        <input type="text" id="search-input" placeholder="Поиск пиццы...">
+                    </form>
+                    <button class="cart-button" id="cart-button">
+                       <img src="shoppingcart_80945.svg" alt="">
+                        Корзина <span id="cart-count">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main>
+        <div class="container">
+            <!-- Главная страница -->
+            <div id="home-page" class="page active">
+                <h2>Наше меню</h2>
+                <div id="pizzas-container" class="pizzas-grid">
+                    <div class="loading">Загрузка пицц...</div>
+                </div>
+            </div>
+
+            <!-- Страница корзины -->
+            <div id="cart-page" class="page">
+                <h2>Ваша корзина</h2>
+                <div id="cart-items" class="cart-items">
+                    <div class="empty-cart">Корзина пуста</div>
+                </div>
+                
+                <div class="delivery-form">
+                    <h3 class="form-title">Данные для доставки</h3>
+                    <div class="form-group">
+                        <label for="name">Имя</label>
+                        <input type="text" id="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Телефон</label>
+                        <input type="tel" id="phone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">Адрес доставки</label>
+                        <textarea id="address" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="order-summary">
+                        <div class="summary-row">
+                            <span>Сумма заказа:</span>
+                            <span id="order-sum">0 ₽</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Доставка:</span>
+                            <span id="delivery-cost">300 ₽</span>
+                        </div>
+                        <div class="summary-row total">
+                            <span>Итого:</span>
+                            <span id="order-total">300 ₽</span>
+                        </div>
+                    </div>
+                    
+                    <button id="checkout-btn" class="checkout-btn">Оформить заказ</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="container">
+            <p>© 2023 Пиццерия "Вкусная Италия". Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
